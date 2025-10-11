@@ -1,0 +1,95 @@
+// --- Q1: Creating and Dropping Database & Collection ---
+
+// Task 1: Create/Switch to PWSKILLS database
+use PWSKILLS
+
+// Task 2: Create a collection named "Employees"
+db.createCollection("Employees")
+
+// Task 3: Insert several documents representing employees
+db.Employees.insertMany([
+    { name: "Alice", title: "Developer", dept: "Tech" },
+    { name: "Bob", title: "Manager", dept: "Sales" },
+    { name: "Charlie", title: "Analyst", dept: "Tech" }
+]);
+
+// Task 4: Retrieve and display all documents
+db.Employees.find()
+
+// Task 5: Drop the "Employees" collection
+db.Employees.drop()
+
+// Task 6: Drop the "PWSKILLS" database
+db.dropDatabase()
+
+
+// --- Q2 - Q6: Customer Collection Operations ---
+
+// Switch to a database for customer tasks
+use CustomerDB
+
+// Q2: Insert a new document representing a customer
+db.Customers.insertOne({ name: "David Lee", address: "123 Main St", purchases: 1500, status: "Active" })
+
+// Setup: Insert additional documents for later queries/updates
+db.Customers.insertMany([
+    { name: "Emily Clark", address: "456 Oak Ave", purchases: 500, status: "Inactive" },
+    { name: "Frank Green", address: "789 Pine Ln", purchases: 2200, status: "Active" }
+]);
+
+// Q3: Retrieve and display all documents
+db.Customers.find()
+
+// Q4: Update the address of a specific customer (David Lee)
+db.Customers.updateOne(
+    { name: "David Lee" },
+    { $set: { address: "100 New Road, City" } }
+);
+
+// Q5: Query for customers who have made purchases over $1000
+db.Customers.find({ purchases: { $gt: 1000 } });
+
+// Q6: Remove a customer (Emily Clark)
+db.Customers.deleteOne({ name: "Emily Clark" });
+
+
+// --- Q7 - Q13: SchoolDB Operations ---
+
+// Q7: Create a new database named "SchoolDB"
+use SchoolDB
+
+// Q8: Insert documents into the "Students" collection
+db.Students.insertMany([
+    { name: "Mia", age: 16, grade: 10 },
+    { name: "Noah", age: 17, grade: 11 },
+    { name: "Oliver", age: 15, grade: 10 },
+    { name: "Chloe", age: 18, grade: 12 }
+]);
+
+// Q9: Query for students older than 16 or belonging to grade 10
+db.Students.find({ $or: [ { age: { $gt: 16 } }, { grade: 10 } ] });
+
+// Q10: Update the grade of a specific student (Oliver)
+db.Students.updateOne(
+    { name: "Oliver" },
+    { $set: { grade: 11 } }
+);
+
+// Q11: Insert documents into the "Teachers" collection
+db.Teachers.insertMany([
+    { name: "Mr. Smith", subject: "Math", experience: 8 },
+    { name: "Ms. Jones", subject: "Science", experience: 3 },
+    { name: "Dr. Brown", subject: "Math", experience: 12 }
+]);
+
+// Q12: Query for teachers specializing in "Math" or with >5 years of experience
+db.Teachers.find({ $or: [ { subject: "Math" }, { experience: { $gt: 5 } } ] });
+
+// Q13: Update the experience of a specific teacher (Ms. Jones)
+db.Teachers.updateOne(
+    { name: "Ms. Jones" },
+    { $set: { experience: 5 } }
+);
+
+// Exit the MongoDB shell
+exit
